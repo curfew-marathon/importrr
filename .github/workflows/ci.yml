@@ -6,6 +6,12 @@ on:
       - main
   pull_request:
 
+# Group runs by branch so a rapid second run cancels the superseded one, instead of
+# two full runs queuing on the single self-hosted runner.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
